@@ -3,7 +3,7 @@
 Browse NOAA Weather Radio stations and listen to available community streams
 without leaving your Omarchy bar.
 
-![OmaNOAA showing the interactive station map and searchable station list](preview.png)
+![OmaNOAA showing the station map and version-aware Settings drawer](preview.png)
 
 > **Not an emergency alert system.** Internet streams can be delayed, silent,
 > or unavailable. Use a dedicated NOAA Weather Radio receiver for warnings.
@@ -27,6 +27,8 @@ without leaving your Omarchy bar.
   IP-based location.
 - Follow the active Omarchy theme. English strings are included with the
   shell's language fallback mechanism.
+- Open the slide-out Settings drawer to report a bug or request a feature,
+  with the installed plugin version filled in automatically.
 
 ## Requirements
 
@@ -69,6 +71,14 @@ Click the **OmaNOAA / NWR** bar button to open the picker. Closing the picker
 does not stop audio. Right-click the bar button or use **Stop** to stop it.
 On a vertical bar the button uses an icon; its tooltip still shows the station.
 
+Click the **Settings** gear to slide out the settings drawer. **Report a bug**
+and **Request a feature** open the matching GitHub issue form in your browser,
+prefilled with the version read from the installed plugin's manifest. Review
+and submit the form yourself; a GitHub account is required. The same issue
+templates are available in the repository and require a plugin version.
+Close the drawer with its close button, Escape, or a click outside it.
+Opening settings does not stop audio or change the selected station.
+
 Search or choose a state to narrow the station list. Selecting a row saves
 the default station; its **Play** button starts audio when a stream is listed.
 The dropdown beside Play/Stop selects a feed provider, not a station history.
@@ -110,6 +120,7 @@ Confirm the station's coverage independently.
 | `api.wxindex.org` | Loads the public station catalog on first opening and manual refresh. |
 | `ipwho.is` | Optional approximate IP location, only after clicking Find near me. |
 | Community stream providers below | Audio connection when playback is requested, including alternate-feed fallback. |
+| `github.com` | Opens the selected public feedback form in your browser only when Report a bug or Request a feature is clicked. |
 
 Approved initial stream hosts are `wxradio.org`, `radio.weatherusa.net`,
 `wxr.gwes-cdn.net`, `icecast.matthewsmithyt.me`, and
@@ -165,12 +176,13 @@ Node.js is needed only for JavaScript tests. Qt 6's `qmltestrunner` and
 node --test tests/*.test.js
 QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software \
   /usr/lib/qt6/bin/qmltestrunner -input tests
-qmllint Playback.qml StationMap.qml
+qmllint Playback.qml StationMap.qml SlideOut.qml
 ```
 
-Use the Qt **6** runner, not a Qt 5 `qmltestrunner` on `PATH`. The QML tests
+Use the Qt **6** runner, not a Qt 5 `qmltestrunner` on `PATH`. The tests
 cover playback state, feed fallback, timeout/recovery, map markers, and
-pan/zoom behavior without contacting stream providers.
+pan/zoom behavior, settings drawer interaction, and version-prefilled
+feedback links without contacting stream providers.
 
 Report problems through [GitHub issues](https://github.com/kelmankenberg/OmaNOAA/issues),
 including your Omarchy version, station callsign, chosen provider, and

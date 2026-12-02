@@ -1,12 +1,14 @@
 import QtQuick
 import QtQuick.Controls
 import Quickshell
+import Quickshell.Io as Io
 import Quickshell.Services.Pipewire
 import QtMultimedia
 import qs.Commons
 import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
+import "Support.js" as Support
 
 Panel {
   id: root
@@ -18,6 +20,22 @@ Panel {
     directory: Qt.resolvedUrl("i18n")
   }
 
+  Io.FileView {
+    id: manifestFile
+    path: decodeURIComponent(Qt.resolvedUrl("manifest.json").toString().replace(/^file:\/\//, ""))
+    blockLoading: true
+  }
+
+  readonly property string pluginVersion: {
+    try {
+      return Support.manifestVersion(manifestFile.text())
+    } catch (error) {
+      console.error("OmaNOAA: Could not read plugin version: " + error)
+      return ""
+    }
+  }
+  property bool settingsOpen: false
+  property string supportErrorKey: ""
   property var anchorItem: null
   property var hostWidget: null
   property var stations: []
@@ -141,6 +159,27 @@ Panel {
   function close() { controller.hide() }
   function toggle() { if (opened) close(); else open() }
   function closeForPopoutSwitch() { close() }
+
+  onOpenedChanged: if (!opened) settingsOpen = false
+  onSettingsOpenChanged: {
+    if (settingsOpen) supportErrorKey = ""
+  }
+
+  function closeSettings() {
+    settingsOpen = false
+    settingsButton.forceActiveFocus()
+  }
+
+  function openIssue(kind) {
+    supportErrorKey = ""
+    try {
+      if (Qt.openUrlExternally(Support.issueUrl(kind, pluginVersion))) return
+      console.error("OmaNOAA: Could not open issue form in the browser")
+    } catch (error) {
+      console.error("OmaNOAA: Could not prepare issue form: " + error)
+    }
+    supportErrorKey = "error.openIssue"
+  }
 
   function switchPanel(direction) {
     if (bar && typeof bar.switchPanelFrom === "function")
@@ -464,11 +503,13 @@ Panel {
     PanelKeyCatcher {
       id: keyCatcher
       anchors.fill: parent
+      blocked: root.settingsOpen
       onCloseRequested: root.close()
       onTabRequested: function (direction) { root.switchPanel(direction) }
 
       Flickable {
         anchors.fill: parent
+        enabled: !root.settingsOpen
         contentWidth: width
         contentHeight: content.implicitHeight
         clip: true
@@ -485,7 +526,7 @@ Panel {
             spacing: Style.space(10)
 
             Column {
-              width: parent.width - Style.space(90)
+              width: parent.width - headerActions.width - Style.space(10)
               spacing: Style.space(3)
 
               Text {
@@ -507,7 +548,19 @@ Panel {
             }
 
             Row {
+              id: headerActions
               spacing: Style.space(6)
+              Button {
+                id: settingsButton
+                objectName: "settingsButton"
+                text: "⚙"
+                fontSize: Style.font.body
+                bordered: true
+                focusable: true
+                tooltipText: strings.t("settings.title")
+                Accessible.name: strings.t("settings.title")
+                onClicked: root.settingsOpen = !root.settingsOpen
+              }
               Button {
                 text: root.loading ? "…" : "↻"
                 fontSize: Style.font.body
@@ -872,6 +925,17 @@ Panel {
             wrapMode: Text.WordWrap
           }
         }
+      }
+
+      SettingsDrawer {
+        id: settingsDrawer
+        objectName: "settingsDrawer"
+        anchors.fill: parent
+        opened: root.settingsOpen
+        pluginVersion: root.pluginVersion
+        errorKey: root.supportErrorKey
+        onCloseRequested: root.closeSettings()
+        onReportRequested: function (kind) { root.openIssue(kind) }
       }
     }
   }

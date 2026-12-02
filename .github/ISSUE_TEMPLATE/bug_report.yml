@@ -1,0 +1,57 @@
+name: Bug report
+description: Report a problem with OmaNOAA.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve OmaNOAA. Issues are public: do not include
+        private location, credentials, or logs containing sensitive information.
+        Feed failures describe community internet streams, not transmitter outages.
+  - type: input
+    id: plugin_version
+    attributes:
+      label: OmaNOAA version
+      description: Prefilled when opened from Settings. Otherwise copy the version shown in the plugin's Settings drawer.
+      placeholder: "e.g. 1.1.0"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Describe the problem and any connection status or error shown.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open OmaNOAA
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: input
+    id: station
+    attributes:
+      label: Station and feed provider
+      description: If relevant, include the callsign and selected provider, not your personal location.
+      placeholder: "e.g. KEC65 / NOAAWeatherRadio.org"
+  - type: input
+    id: environment
+    attributes:
+      label: Omarchy and Qt versions
+      description: Optional. Include your Omarchy version and Qt version if known.
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional context
+      description: Optional screenshots or redacted logs. Check for private information before attaching.

@@ -1,0 +1,42 @@
+name: Feature request
+description: Suggest an improvement to OmaNOAA.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting an improvement. Check existing issues first.
+        Issues are public: do not include private location or sensitive information.
+  - type: input
+    id: plugin_version
+    attributes:
+      label: OmaNOAA version
+      description: Prefilled when opened from Settings. Otherwise copy the version shown in the plugin's Settings drawer.
+      placeholder: "e.g. 1.1.0"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Explain the use case or limitation.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed feature
+      description: Describe how you would like it to work.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Optional alternatives or workarounds you have tried.
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional context
+      description: Optional examples or mockups without private information.

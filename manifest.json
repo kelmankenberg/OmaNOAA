@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "kel.omanoaa",
   "name": "OmaNOAA",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "kelmankenberg",
   "license": "MIT",
   "description": "Browse NOAA Weather Radio transmitters and play available community streams from the Omarchy bar.",
