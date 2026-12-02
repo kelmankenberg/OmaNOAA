@@ -152,11 +152,9 @@ services, change keybindings, or modify other applications' configuration.
 
 ## Development
 
-Clone this repository and validate its manifest:
+From a checkout of this repository, validate its manifest:
 
 ```sh
-git clone https://github.com/kelmankenberg/OmaNOAA.git
-cd OmaNOAA
 omarchy plugin validate .
 ```
 
