@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "kel.omanoaa",
+  "name": "OmaNOAA",
+  "version": "1.0.0",
+  "author": "kelmankenberg",
+  "license": "MIT",
+  "description": "Browse NOAA Weather Radio transmitters and play available community streams from the Omarchy bar.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "OmaNOAA",
+    "description": "Search NOAA Weather Radio stations and listen to available community streams.",
+    "category": "Media",
+    "allowMultiple": false,
+    "defaultSection": "centerEnd",
+    "defaults": {
+      "stationCallsign": "",
+      "favoriteCallsigns": [],
+      "volume": 0.8
+    },
+    "schema": [
+      {
+        "key": "stationCallsign",
+        "type": "string",
+        "label": "Default station callsign",
+        "defaultValue": "",
+        "description": "The last station selected in the picker."
+      },
+      {
+        "key": "volume",
+        "type": "number",
+        "label": "Volume",
+        "defaultValue": 0.8,
+        "min": 0,
+        "max": 1,
+        "step": 0.05
+      }
+    ]
+  }
+}
